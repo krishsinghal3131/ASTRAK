@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AstraK - Krish Singhal's AI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #000;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            height: 100vh;
+        }
+        .bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: 
+                linear-gradient(rgba(0,255,0,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,255,0,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: move 20s linear infinite;
+        }
+        @keyframes move {
+            0% { transform: translate(0,0); }
+            100% { transform: translate(50px,50px); }
+        }
+        .container {
+            position: relative;
+            z-index: 10;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            padding: 20px;
+            border: 2px solid #0f0;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background: rgba(0,20,0,0.5);
+        }
+        .logo {
+            font-size: 48px;
+            text-shadow: 0 0 20px #0f0;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%,100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .chat {
+            flex: 1;
+            overflow-y: auto;
+            border: 1px solid #0f0;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: rgba(0,10,0,0.3);
+        }
+        .msg {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .user {
+            background: rgba(0,255,0,0.1);
+            border: 1px solid #0f0;
+            text-align: right;
+        }
+        .astrak {
+            background: rgba(0,100,0,0.3);
+            border: 1px solid #0f0;
+        }
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+        input {
+            flex: 1;
+            background: #001;
+            padding: 12px;
+            border: 1px solid #0f0;
+            color: #0f0;
+            font-size: 16px;
+            font-family: 'Courier New', monospace;
+        }
+        button {
+            padding: 12px 24px;
+            background: #0f0;
+            color: #000;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #0a0;
+        }
+        .time {
+            font-size: 10px;
+            color: rgba(0,255,0,0.5);
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg"></div>
+    <div class="container">
+        <div class="header">
+            <div class="logo">ASTRAK</div>
+            <div>Krish Singhal's Personal AI v2.0</div>
+            <div style="font-size: 12px; margin-top: 10px;">
+                <span style="color: #0f0;">● ONLINE</span> | 
+                <span id="clock">00:00:00</span> | 
+                CPU: <span id="cpu">--</span>% | 
+                RAM: <span id="ram">--</span>%
+            </div>
+        </div>
+        <div class="chat" id="chat">
+            <div class="msg astrak">
+                <div>At your service, Krish. AstraK online and ready.</div>
+                <div class="time">SYSTEM INITIALIZED</div>
+            </div>
+        </div>
+        <div class="input-area">
+            <input id="inp" placeholder="Enter command (hello, help, time, date, joke, status)..." 
+                   onkeypress="if(event.key==='Enter')send()">
+            <button onclick="send()">SEND</button>
+        </div>
+    </div>
+
+    <script>
+        // Clock
+        function updateClock() {
+            document.getElementById('clock').textContent = 
+                new Date().toLocaleTimeString();
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Fake stats
+        function updateStats() {
+            document.getElementById('cpu').textContent = Math.floor(Math.random() * 30 + 10);
+            document.getElementById('ram').textContent = Math.floor(Math.random() * 20 + 40);
+        }
+        setInterval(updateStats, 3000);
+        updateStats();
+
+        // Chat
+        function addMsg(text, isUser) {
+            var chat = document.getElementById('chat');
+            var div = document.createElement('div');
+            div.className = 'msg ' + (isUser ? 'user' : 'astrak');
+            div.innerHTML = '<div>' + text + '</div><div class="time">' + 
+                new Date().toLocaleTimeString() + '</div>';
+            chat.appendChild(div);
+            chat.scrollTop = 99999;
+        }
+
+        function send() {
+            var input = document.getElementById('inp');
+            var text = input.value.trim();
+            if (!text) return;
+
+            addMsg('Krish: ' + text, true);
+            input.value = '';
+
+            // Responses
+            var responses = {
+                'hello': 'At your service, Krish. AstraK online and ready.',
+                'help': 'Commands: hello, time, date, joke, status, who are you',
+                'time': new Date().toLocaleTimeString(),
+                'date': new Date().toLocaleDateString(),
+                'joke': 'Why do programmers prefer dark mode? Because light attracts bugs!',
+                'status': 'AstraK v2.0 | Online | Owner: Krish Singhal | All systems operational',
+                'who are you': 'I am AstraK, Krish Singhal\'s personal AI weapon. Built by you, for you.'
+            };
+
+            setTimeout(function() {
+                var resp = responses[text.toLowerCase()] || 
+                    'Command received: "' + text + '"\n\nTry: hello, help, time, joke, status';
+                addMsg('AstraK: ' + resp, false);
+            }, 500);
+        }
+    </script>
+</body>
+</html>
